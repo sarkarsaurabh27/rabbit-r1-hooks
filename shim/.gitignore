@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+captures/
+*.png
+.shim-state/
+
+# local / working configs (may contain tokens) — keep only the example
+shim.config.json
+shim.config.claude.json
+shim.config.codex.json
+shim.config.local.json

@@ -1,0 +1,21 @@
+# dependencies / build output
+node_modules/
+dist/
+
+# logs & runtime state
+*.log
+.shim-state/
+captures/
+
+# generated QR images — they embed the pairing token, never commit
+*.png
+
+# local / working configs (may contain real tokens + LAN IPs).
+# Only shim.config.example.json is tracked.
+shim.config.json
+shim.config.claude.json
+shim.config.codex.json
+shim.config.local.json
+
+# macOS
+.DS_Store

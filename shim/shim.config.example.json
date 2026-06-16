@@ -1,0 +1,52 @@
+{
+  "//": "Copy to shim.config.json and edit. Token must match what you put in the QR.",
+
+  "token": "REPLACE_WITH_openssl_rand_hex_32",
+  "listen": { "host": "127.0.0.1", "port": 18789 },
+
+  "qr": {
+    "//": "What goes into the QR the R1 scans. 'ips' = clean resolvable host(s); protocol/port live in their own fields (R1 firmware mangles URLs). Use protocol 'ws' on LAN, 'wss' + port 443 behind a TLS tunnel for remote.",
+    "ips": ["192.168.1.50"],
+    "port": 18789,
+    "protocol": "ws"
+  },
+
+  "protocol": {
+    "//": "Supported versions. The shim negotiates DOWN to whatever the R1 declares (do not floor at 4 — a shipped R1 was seen speaking v3).",
+    "supported": [3, 4],
+    "tickIntervalMs": 15000,
+    "maxPayload": 26214400,
+    "maxBufferedBytes": 52428800
+  },
+
+  "pairing": {
+    "//": "The shim IS the gateway, so pairing is synchronous and free — no ~175ms race. autoApprove mints a deviceToken inline in hello-ok.",
+    "autoApprove": true,
+    "deviceTokenStore": ".shim-state/devices.json"
+  },
+
+  "wire": {
+    "//": "[UNKNOWN until M0 capture] The exact outbound event the R1 renders and its payload keys. These are GUESSES — run `r1-shim capture` against a real gateway, then set these to the observed values. The whole point of making them config is that you fix them WITHOUT touching code.",
+    "assistantEvent": "session.message",
+    "streamKey": "stream",
+    "streamValue": "assistant",
+    "deltaKey": "deltaText",
+    "messageKey": "message",
+    "replaceKey": "replace",
+    "lifecycleEvent": "session.operation",
+    "lifecycleFinalKey": "message"
+  },
+
+  "backend": {
+    "//": "Which agent answers. 'echo' (smoke test), 'claude-code' (local Claude Code CLI), or 'codex' (OpenAI Codex CLI). Each drives the matching local CLI and reuses its auth — no API key needed here.",
+    "kind": "claude-code",
+    "claudeCode": {
+      "cliPath": "claude"
+    },
+    "codex": {
+      "//": "Used when kind='codex'. ChatGPT-plan accounts only allow certain models — set 'model' if codex rejects the default.",
+      "cliPath": "codex",
+      "sandbox": "read-only"
+    }
+  }
+}

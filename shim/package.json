@@ -1,0 +1,55 @@
+{
+  "name": "r1-agent-shim",
+  "version": "0.1.0",
+  "description": "A WebSocket server that impersonates an OpenClaw (clawdbot-gateway) gateway so a Rabbit R1 can drive Claude Code / Codex / any agent.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Saurabh Sarkar",
+  "homepage": "https://github.com/sarkarsaurabh27/rabbit-r1-hooks#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sarkarsaurabh27/rabbit-r1-hooks.git",
+    "directory": "shim"
+  },
+  "bugs": {
+    "url": "https://github.com/sarkarsaurabh27/rabbit-r1-hooks/issues"
+  },
+  "keywords": [
+    "rabbit-r1",
+    "openclaw",
+    "clawdbot-gateway",
+    "claude-code",
+    "codex",
+    "websocket",
+    "agent",
+    "gateway",
+    "shim"
+  ],
+  "bin": {
+    "r1-shim": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "tsx src/index.ts start",
+    "start:claude": "tsx src/index.ts start --config shim.config.claude.json",
+    "client": "tsx src/index.ts client --config shim.config.claude.json",
+    "qr": "tsx src/index.ts qr",
+    "capture": "tsx src/index.ts capture",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/ws": "^8.5.12",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2"
+  }
+}
